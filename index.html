@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ILATE Integrales</title>
+
+<script src="https://cdn.jsdelivr.net/npm/sympy@latest/sympy.min.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background:#f3f3f3;
+}
+
+input,button{
+    width:100%;
+    padding:10px;
+    font-size:16px;
+    margin-top:10px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.step{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📘 Integración por Partes (ILATE)</h2>
+
+<input id="f" placeholder="Ej: x*cos(x)">
+<button onclick="resolver()">Resolver</button>
+
+<div id="out"></div>
+
+<script>
+function resolver(){
+
+    let f = document.getElementById("f").value;
+    let out = document.getElementById("out");
+
+    let steps = [];
+
+    steps.push(`<div class="card">`);
+    steps.push(`<h3>📌 Integral</h3>`);
+    steps.push(`<div>∫ ${f} dx</div>`);
+    steps.push(`<hr>`);
+
+    // =========================
+    // DETECCIÓN SIMPLE
+    // =========================
+    let tipo = "";
+
+    if(f.includes("sin") || f.includes("cos")) tipo = "trig";
+    if(f.includes("*")) tipo = "producto";
+    if(f.includes("exp")) tipo = "exp";
+
+    steps.push(`<div class="step"><b>Paso 1:</b> Analizar expresión</div>`);
+    steps.push(`<div class="step">Tipo detectado: ${tipo}</div>`);
+
+    // =========================
+    // ILATE EXPLICADO
+    // =========================
+    steps.push(`<div class="step"><b>Paso 2:</b> ILATE</div>`);
+    steps.push(`<div>I = inversa trigonométrica</div>`);
+    steps.push(`<div>L = logarítmica</div>`);
+    steps.push(`<div>A = algebraica</div>`);
+    steps.push(`<div>T = trigonométrica</div>`);
+    steps.push(`<div>E = exponencial</div>`);
+
+    // =========================
+    // CASOS (ILATE SIMULADO)
+    // =========================
+
+    let result = "";
+
+    if(f.includes("x*sin")){
+
+        steps.push(`<div class="step"><b>Paso 3:</b> u = x (A), dv = sin(x)dx (T)</div>`);
+        steps.push(`<div class="step"><b>Paso 4:</b> du = dx</div>`);
+        steps.push(`<div class="step"><b>Paso 5:</b> v = -cos(x)</div>`);
+
+        steps.push(`<div class="step"><b>Paso 6:</b> ∫u dv = u·v - ∫v du</div>`);
+        steps.push(`<div class="step"><b>Paso 7:</b> Sustituir</div>`);
+        steps.push(`<div class="step"><b>Paso 8:</b> Simplificar</div>`);
+        steps.push(`<div class="step"><b>Paso 9:</b> Resolver restante</div>`);
+        steps.push(`<div class="step"><b>Paso 10:</b> Agregar C</div>`);
+
+        result = "-x*cos(x) + sin(x) + C";
+    }
+
+    else if(f.includes("x*cos")){
+
+        steps.push(`<div class="step"><b>Paso 3:</b> u = x, dv = cos(x)dx</div>`);
+        steps.push(`<div class="step"><b>Paso 4:</b> du = dx</div>`);
+        steps.push(`<div class="step"><b>Paso 5:</b> v = sin(x)</div>`);
+
+        steps.push(`<div class="step"><b>Paso 6:</b> aplicar fórmula ILATE</div>`);
+        steps.push(`<div class="step"><b>Paso 7:</b> sustituir</div>`);
+        steps.push(`<div class="step"><b>Paso 8:</b> simplificar</div>`);
+        steps.push(`<div class="step"><b>Paso 9:</b> organizar</div>`);
+        steps.push(`<div class="step"><b>Paso 10:</b> agregar C</div>`);
+
+        result = "x*sin(x) + cos(x) + C";
+    }
+
+    else if(f.includes("x*e")){
+
+        steps.push(`<div class="step"><b>Paso 3:</b> u = x, dv = e^x dx</div>`);
+        steps.push(`<div class="step"><b>Paso 4:</b> du = dx</div>`);
+        steps.push(`<div class="step"><b>Paso 5:</b> v = e^x</div>`);
+
+        steps.push(`<div class="step"><b>Paso 6:</b> fórmula ILATE</div>`);
+        steps.push(`<div class="step"><b>Paso 7:</b> sustituir</div>`);
+        steps.push(`<div class="step"><b>Paso 8:</b> simplificar</div>`);
+        steps.push(`<div class="step"><b>Paso 9:</b> reorganizar</div>`);
+        steps.push(`<div class="step"><b>Paso 10:</b> C</div>`);
+
+        result = "x*e^x - e^x + C";
+    }
+
+    else{
+        result = "No soportado";
+        steps.push(`<div class="step">⚠ Solo: x*sin(x), x*cos(x), x*e^x</div>`);
+    }
+
+    steps.push(`<hr>`);
+    steps.push(`<h3>📌 Resultado final</h3>`);
+    steps.push(`<div style="font-size:18px"><b>${result}</b></div>`);
+    steps.push(`</div>`);
+
+    out.innerHTML = steps.join("");
+}
+</script>
+
+</body>
+</html>
